@@ -3,73 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reserva tu cita | Nombre de la empresa</title>
-<meta name="description" content="Conozca nuestros servicios y solicite su cita.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<title>MRVÉ | Todo tu trabajo. Un solo lugar.</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
-<script src="menu.js" defer></script>
+<script src="app.js" defer></script>
 </head>
 <body>
-<header class="cabecera">
-  <button type="button" id="abrir" class="btn-texto" aria-controls="panel" aria-expanded="false" aria-label="Abrir menú" hidden>☰</button>
-  <a class="marca" href="#inicio">Nombre de la empresa</a>
-  <nav class="nav" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#empresa">Quiénes somos</a><a href="#servicios">Servicios</a><a href="#horario">Horario</a><a href="#reserva">Reservas</a></nav>
-  <a class="btn" href="#reserva">Reservar cita</a>
-</header>
-<aside id="panel" aria-label="Menú lateral" inert>
-  <button type="button" id="cerrar" class="btn-texto">Cerrar ✕</button>
-  <nav><a href="#inicio">Inicio</a><a href="#empresa">Quiénes somos</a><a href="#servicios">Servicios</a><a href="#horario">Horario</a><a href="#reserva">Reservas</a></nav>
-</aside>
-<div id="fondo"></div>
-<main>
-  <section id="inicio" class="hero">
-    <div>
-      <h1>Su próxima cita, sin llamadas ni esperas</h1>
-      <p class="entrada">Elija el servicio, el día y la hora que mejor le convengan.</p>
-      <a class="btn" href="#reserva">Reservar cita</a>
-      <a class="btn secundario" href="#servicios">Ver servicios</a>
-    </div>
-    <div class="orbita" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg></div>
-  </section>
-  <section id="empresa" class="seccion revelar">
-    <h2>Quiénes somos</h2>
-    <p>Somos una empresa dedicada a la asesoría de pequeños negocios. Trabajamos de forma cercana, clara y puntual. Desde esta web puede conocer nuestros servicios y solicitar su cita.</p>
-  </section>
-  <section id="servicios" class="seccion revelar">
-    <h2>Servicios</h2>
-    <div class="tarjetas"><article class="tarjeta"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><h3>Consulta inicial</h3><p class="duracion">30 minutos</p><p>Un primer encuentro para conocer su situación y sus necesidades.</p></article><article class="tarjeta"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Asesoría</h3><p class="duracion">60 minutos</p><p>Una sesión para analizar su caso con detalle y orientarle.</p></article><article class="tarjeta"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg><h3>Seguimiento</h3><p class="duracion">30 minutos</p><p>Revisamos los avances y ajustamos los siguientes pasos.</p></article></div>
-  </section>
-  <section id="horario" class="seccion horario revelar">
-    <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg><div><h2>Horario de atención</h2><p>Lunes a viernes</p></div><p class="horas">De 9:00 a 17:00</p>
-  </section>
-  <section class="seccion revelar" id="reserva">
-    <h2>Solicite su cita</h2>
-    <p>Todos los campos son obligatorios, salvo los comentarios.</p>
-    <form id="formulario" action="#" method="post">
-      <ol class="progreso"><li aria-current="step">Datos personales</li><li>Datos de la cita</li></ol>
-      <fieldset id="paso1">
-        <legend>Paso 1: datos personales</legend>
-        <p class="campo"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" type="text" autocomplete="name" required></p>
-        <p class="campo"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" required></p>
-        <p class="campo"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" required></p>
-        <button type="button" id="siguiente" class="btn" hidden>Continuar</button>
-      </fieldset>
-      <fieldset id="paso2">
-        <legend>Paso 2: datos de la cita</legend>
-        <p class="campo"><label for="servicio">Servicio</label><select id="servicio" name="servicio" required><option value="">Seleccione un servicio</option><option>Consulta inicial</option><option>Asesoría</option><option>Seguimiento</option></select></p>
-        <div class="fila"><p class="campo"><label for="fecha">Fecha</label><input id="fecha" name="fecha" type="date"  required></p><p class="campo"><label for="hora">Hora</label><select id="hora" name="hora" required><option value="">Seleccione</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>14:00</option><option>15:00</option><option>16:00</option></select></p></div>
-        <p class="campo"><label for="notas">Comentarios (opcional)</label><textarea id="notas" name="notas" rows="3"></textarea></p>
-        <div class="acciones"><button type="button" id="atras" class="btn secundario" hidden>Atrás</button><button type="submit" class="btn">Solicitar cita</button></div>
-      </fieldset>
-      <p id="estado" role="status"></p>
-    </form>
-  </section>
+<main id="login">
+  <form id="entrar" class="tarjeta">
+    <h1>MRVÉ</h1>
+    <p>Todo tu trabajo. Un solo lugar.</p>
+    <p class="aviso">Demostración: no hay autenticación real. No escriba datos ni contraseñas reales.</p>
+    <label for="usuario">Su nombre</label>
+    <input id="usuario" required maxlength="40" pattern=".*\S.*" value="Ana">
+    <button class="btn">Entrar a la demo</button>
+  </form>
 </main>
-<footer>
-  <strong>Nombre de la empresa</strong>
-  <a href="mailto:contacto@suempresa.com">contacto@suempresa.com</a>
-  <nav class="pie-nav" aria-label="Pie de página"><a href="#inicio">Inicio</a><a href="#empresa">Quiénes somos</a><a href="#servicios">Servicios</a><a href="#horario">Horario</a><a href="#reserva">Reservas</a></nav>
-</footer>
+<div id="app" hidden>
+  <aside id="lateral"><strong>MRVÉ</strong><nav id="menu" aria-label="Secciones"></nav></aside>
+  <div>
+    <header>
+      <button type="button" id="plegar" aria-label="Mostrar u ocultar menú" aria-expanded="true">☰</button>
+      <input id="buscar" type="search" placeholder="Buscar sección" aria-label="Buscar sección">
+      <a href="#Notificaciones" aria-label="Notificaciones">🔔</a>
+      <a href="#Perfil" class="nombre"></a>
+    </header>
+    <p class="aviso">Datos de ejemplo. Nada se guarda ni se envía a un servidor.</p>
+    <main>
+      <section id="vista-inicio">
+        <h1 tabindex="-1">Buenos días, <span class="nombre"></span></h1>
+        <p>Aquí tienes el resumen de tu jornada.</p>
+        <div class="tarjeta fichaje">
+          <div><p id="estado" role="status">Sin fichar</p><p id="tiempo">00:00:00</p></div>
+          <button type="button" id="fichar" class="btn">Iniciar jornada</button>
+        </div>
+        <div class="rejilla">
+          <article class="tarjeta"><p>Horas esta semana</p><b>18 h 30 min</b></article>
+          <article class="tarjeta"><p>Próxima reunión</p><b>12:00 · Equipo</b></article>
+          <article class="tarjeta"><p>Próximo festivo</p><b>1 de enero</b></article>
+          <article class="tarjeta"><p>Vacaciones disponibles</p><b>9 días</b></article>
+        </div>
+        <h2>Accesos rápidos</h2>
+        <p class="accesos"><a href="#Reserva de salas">Reservar sala</a><a href="#Vacaciones">Solicitar vacaciones</a><a href="#Nóminas">Consultar nómina</a><a href="#Calendario">Ver calendario</a></p>
+        <div class="rejilla">
+          <article class="tarjeta"><h2>Comunicados</h2><ul><li>Horario de Navidad</li><li>Nueva política interna</li></ul></article>
+          <article class="tarjeta"><h2>Agenda</h2><ul><li>12:00 Reunión de equipo</li><li>16:00 Revisión semanal</li></ul></article>
+          <article class="tarjeta"><h2>Pendiente</h2><ul><li>1 solicitud de vacaciones</li><li>Manual interno.pdf</li></ul></article>
+        </div>
+      </section>
+      <section id="vista-perfil" hidden>
+        <h1 tabindex="-1">Mi perfil</h1>
+        <dl class="tarjeta"><dt>Nombre</dt><dd class="nombre"></dd><dt>Puesto</dt><dd>Técnica de operaciones</dd><dt>Departamento</dt><dd>Operaciones</dd><dt>Responsable</dt><dd>Marc Soler</dd></dl>
+        <button type="button" id="salir" class="btn">Cerrar sesión</button>
+      </section>
+      <section id="vista-otra" hidden>
+        <h1 tabindex="-1" id="titulo"></h1>
+        <p class="tarjeta">Este módulo todavía no está desarrollado. Llegará en las siguientes fases.</p>
+      </section>
+    </main>
+  </div>
+</div>
 </body>
 </html>
