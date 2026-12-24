@@ -1,114 +1,75 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inicio | Nombre de la empresa</title>
-  <link rel="stylesheet" href="sytles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserva tu cita | Nombre de la empresa</title>
+<meta name="description" content="Conozca nuestros servicios y solicite su cita.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="menu.js" defer></script>
 </head>
 <body>
-  <header>
-    <button type="button" id="abrir" aria-controls="panel" aria-expanded="false">☰ Menú</button>
-    <strong>Nombre de la empresa</strong>
-    <a href="#reserva">Reservar cita</a>
-  </header>
-
-  <aside id="panel" aria-label="Panel de opciones" inert>
-    <button type="button" id="cerrar">Cerrar ✕</button>
-    <nav>
-      <a href="#inicio">Inicio</a>
-      <a href="#empresa">Quiénes somos</a>
-      <a href="#utilidad">Para qué sirve</a>
-      <a href="#servicios">Servicios y horario</a>
-      <a href="#reserva">Reservar cita</a>
-    </nav>
-  </aside>
-  <div id="fondo"></div>
-
-  <section id="inicio" class="bloque">
-    <h1>Soluciones que le ahorran tiempo</h1>
-    <p>Ayudamos a negocios a atender mejor a sus clientes y a organizar su día a día.</p>
+<header class="cabecera">
+  <button type="button" id="abrir" class="btn-texto" aria-controls="panel" aria-expanded="false" aria-label="Abrir menú" hidden>☰</button>
+  <a class="marca" href="#inicio">Nombre de la empresa</a>
+  <nav class="nav" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#empresa">Quiénes somos</a><a href="#servicios">Servicios</a><a href="#horario">Horario</a><a href="#reserva">Reservas</a></nav>
+  <a class="btn" href="#reserva">Reservar cita</a>
+</header>
+<aside id="panel" aria-label="Menú lateral" inert>
+  <button type="button" id="cerrar" class="btn-texto">Cerrar ✕</button>
+  <nav><a href="#inicio">Inicio</a><a href="#empresa">Quiénes somos</a><a href="#servicios">Servicios</a><a href="#horario">Horario</a><a href="#reserva">Reservas</a></nav>
+</aside>
+<div id="fondo"></div>
+<main>
+  <section id="inicio" class="hero">
+    <div>
+      <h1>Su próxima cita, sin llamadas ni esperas</h1>
+      <p class="entrada">Elija el servicio, el día y la hora que mejor le convengan.</p>
+      <a class="btn" href="#reserva">Reservar cita</a>
+      <a class="btn secundario" href="#servicios">Ver servicios</a>
+    </div>
+    <div class="orbita" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg></div>
   </section>
-
-  <section id="empresa" class="bloque">
+  <section id="empresa" class="seccion revelar">
     <h2>Quiénes somos</h2>
-    <p>Somos una empresa dedicada a la asesoría de pequeños negocios. Trabajamos de forma cercana, clara y puntual.</p>
+    <p>Somos una empresa dedicada a la asesoría de pequeños negocios. Trabajamos de forma cercana, clara y puntual. Desde esta web puede conocer nuestros servicios y solicitar su cita.</p>
   </section>
-
-  <section id="utilidad" class="bloque">
-    <h2>Para qué sirve</h2>
-    <p>Desde esta web puede conocer nuestros servicios y solicitar una cita en pocos minutos, sin llamadas ni esperas.</p>
+  <section id="servicios" class="seccion revelar">
+    <h2>Servicios</h2>
+    <div class="tarjetas"><article class="tarjeta"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><h3>Consulta inicial</h3><p class="duracion">30 minutos</p><p>Un primer encuentro para conocer su situación y sus necesidades.</p></article><article class="tarjeta"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Asesoría</h3><p class="duracion">60 minutos</p><p>Una sesión para analizar su caso con detalle y orientarle.</p></article><article class="tarjeta"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg><h3>Seguimiento</h3><p class="duracion">30 minutos</p><p>Revisamos los avances y ajustamos los siguientes pasos.</p></article></div>
   </section>
-
-  <main>
-    <section class="intro" id="servicios">
-      <h2>Reserve su cita en línea</h2>
-      <p>Elija el servicio, el día y la hora que mejor le convengan.</p>
-      <h2>Servicios</h2>
-      <ul>
-        <li><span>Consulta inicial</span><span>30 min</span></li>
-        <li><span>Asesoría</span><span>60 min</span></li>
-        <li><span>Seguimiento</span><span>30 min</span></li>
-      </ul>
-      <h2>Horario</h2>
-      <p>Lunes a viernes, de 9:00 a 17:00.</p>
-    </section>
-
-    <!-- Cambie action por la URL de su servicio de formularios o servidor -->
-    <form id="reserva" action="#" method="post">
-      <h2>Solicite su cita</h2>
-      <p class="ayuda">Complete los dos pasos. Todos los campos son obligatorios, salvo los comentarios.</p>
-
-      <fieldset>
-      <legend>Paso 1: sus datos</legend>
-
-      <label for="nombre">Nombre completo</label>
-      <input id="nombre" name="nombre" placeholder="Ej.: Ana García" type="text" autocomplete="name" required>
-
-      <label for="email">Correo electrónico</label>
-      <input id="email" name="email" placeholder="nombre@correo.com" type="email" autocomplete="email" required>
-
-      <label for="telefono">Teléfono</label>
-      <input id="telefono" name="telefono" placeholder="Ej.: 600 123 456" type="tel" autocomplete="tel" required>
-
+  <section id="horario" class="seccion horario revelar">
+    <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg><div><h2>Horario de atención</h2><p>Lunes a viernes</p></div><p class="horas">De 9:00 a 17:00</p>
+  </section>
+  <section class="seccion revelar" id="reserva">
+    <h2>Solicite su cita</h2>
+    <p>Todos los campos son obligatorios, salvo los comentarios.</p>
+    <form id="formulario" action="#" method="post">
+      <ol class="progreso"><li aria-current="step">Datos personales</li><li>Datos de la cita</li></ol>
+      <fieldset id="paso1">
+        <legend>Paso 1: datos personales</legend>
+        <p class="campo"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" type="text" autocomplete="name" required></p>
+        <p class="campo"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" required></p>
+        <p class="campo"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" required></p>
+        <button type="button" id="siguiente" class="btn" hidden>Continuar</button>
       </fieldset>
-
-      <fieldset>
-      <legend>Paso 2: su cita</legend>
-      <label for="servicio">Servicio</label>
-      <select id="servicio" name="servicio" required>
-        <option value="">Seleccione un servicio</option>
-        <option>Consulta inicial</option>
-        <option>Asesoría</option>
-        <option>Seguimiento</option>
-      </select>
-
-      <div class="fila">
-        <div>
-          <label for="fecha">Fecha</label>
-          <input id="fecha" name="fecha" type="date" required>
-        </div>
-        <div>
-          <label for="hora">Hora</label>
-          <select id="hora" name="hora" required>
-            <option value="">Seleccione</option>
-            <option>09:00</option><option>10:00</option><option>11:00</option>
-            <option>12:00</option><option>14:00</option><option>15:00</option>
-            <option>16:00</option>
-          </select>
-        </div>
-      </div>
-
-      <label for="notas">Comentarios (opcional)</label>
-      <textarea id="notas" name="notas" placeholder="Indique cualquier detalle útil" rows="3"></textarea>
-
+      <fieldset id="paso2">
+        <legend>Paso 2: datos de la cita</legend>
+        <p class="campo"><label for="servicio">Servicio</label><select id="servicio" name="servicio" required><option value="">Seleccione un servicio</option><option>Consulta inicial</option><option>Asesoría</option><option>Seguimiento</option></select></p>
+        <div class="fila"><p class="campo"><label for="fecha">Fecha</label><input id="fecha" name="fecha" type="date"  required></p><p class="campo"><label for="hora">Hora</label><select id="hora" name="hora" required><option value="">Seleccione</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>14:00</option><option>15:00</option><option>16:00</option></select></p></div>
+        <p class="campo"><label for="notas">Comentarios (opcional)</label><textarea id="notas" name="notas" rows="3"></textarea></p>
+        <div class="acciones"><button type="button" id="atras" class="btn secundario" hidden>Atrás</button><button type="submit" class="btn">Solicitar cita</button></div>
       </fieldset>
-
-      <button type="submit">Solicitar cita</button>
+      <p id="estado" role="status"></p>
     </form>
-  </main>
-
-  <footer>Nombre de la empresa. contacto@suempresa.com</footer>
-  <script src="menu.js"></script>
+  </section>
+</main>
+<footer>
+  <strong>Nombre de la empresa</strong>
+  <a href="mailto:contacto@suempresa.com">contacto@suempresa.com</a>
+  <nav class="pie-nav" aria-label="Pie de página"><a href="#inicio">Inicio</a><a href="#empresa">Quiénes somos</a><a href="#servicios">Servicios</a><a href="#horario">Horario</a><a href="#reserva">Reservas</a></nav>
+</footer>
 </body>
 </html>
