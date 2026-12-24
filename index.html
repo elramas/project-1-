@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reserva tu cita</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <strong>Nombre de la empresa</strong>
+    <a href="#reserva">Reservar cita</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Reserve su cita en línea</h1>
+      <p>Elija el servicio, el día y la hora que mejor le convengan.</p>
+      <h2>Servicios</h2>
+      <ul>
+        <li><span>Consulta inicial</span><span>30 min</span></li>
+        <li><span>Asesoría</span><span>60 min</span></li>
+        <li><span>Seguimiento</span><span>30 min</span></li>
+      </ul>
+      <h2>Horario</h2>
+      <p>Lunes a viernes, de 9:00 a 17:00.</p>
+    </section>
+
+    <!-- Cambie action por la URL de su servicio de formularios o servidor -->
+    <form id="reserva" action="#" method="post">
+      <h2>Solicite su cita</h2>
+      <p class="ayuda">Complete los dos pasos. Todos los campos son obligatorios, salvo los comentarios.</p>
+
+      <fieldset>
+      <legend>Paso 1: sus datos</legend>
+
+      <label for="nombre">Nombre completo</label>
+      <input id="nombre" name="nombre" placeholder="Ej.: Ana García" type="text" autocomplete="name" required>
+
+      <label for="email">Correo electrónico</label>
+      <input id="email" name="email" placeholder="nombre@correo.com" type="email" autocomplete="email" required>
+
+      <label for="telefono">Teléfono</label>
+      <input id="telefono" name="telefono" placeholder="Ej.: 600 123 456" type="tel" autocomplete="tel" required>
+
+      </fieldset>
+
+      <fieldset>
+      <legend>Paso 2: su cita</legend>
+      <label for="servicio">Servicio</label>
+      <select id="servicio" name="servicio" required>
+        <option value="">Seleccione un servicio</option>
+        <option>Consulta inicial</option>
+        <option>Asesoría</option>
+        <option>Seguimiento</option>
+      </select>
+
+      <div class="fila">
+        <div>
+          <label for="fecha">Fecha</label>
+          <input id="fecha" name="fecha" type="date" required>
+        </div>
+        <div>
+          <label for="hora">Hora</label>
+          <select id="hora" name="hora" required>
+            <option value="">Seleccione</option>
+            <option>09:00</option><option>10:00</option><option>11:00</option>
+            <option>12:00</option><option>14:00</option><option>15:00</option>
+            <option>16:00</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="notas">Comentarios (opcional)</label>
+      <textarea id="notas" name="notas" placeholder="Indique cualquier detalle útil" rows="3"></textarea>
+
+      </fieldset>
+
+      <button type="submit">Solicitar cita</button>
+    </form>
+  </main>
+
+  <footer>Nombre de la empresa. contacto@suempresa.com</footer>
+</body>
+</html>
