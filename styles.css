@@ -1,0 +1,65 @@
+/* ===== Colores ===== */
+:root {
+  --negro: #0d0d0e;
+  --gris: #1c1d20;
+  --gris-medio: #33353a;
+  --gris-claro: #c9cbd0;
+  --blanco: #f2f2f3;
+  --rojo: #d7343f;
+  color-scheme: dark;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: var(--negro); color: var(--gris-claro); line-height: 1.6; }
+
+/* ===== Encabezado ===== */
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 6%; background: var(--gris); border-bottom: 1px solid var(--rojo); }
+header strong { color: var(--blanco); font-size: 1.1rem; }
+header a { color: var(--blanco); text-decoration: none; padding: .45rem 1rem; border: 1px solid var(--rojo); border-radius: 3px; }
+header a:hover { background: var(--rojo); }
+
+/* ===== Distribución ===== */
+main { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; max-width: 1000px; margin: 3rem auto; padding: 0 1.5rem; align-items: start; }
+
+/* ===== Títulos ===== */
+h1, h2 { font-family: Georgia, serif; font-weight: normal; color: var(--blanco); }
+h1 { font-size: 2.3rem; line-height: 1.2; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rojo); }
+h2 { font-size: 1.35rem; margin: 2rem 0 .5rem; }
+
+/* ===== Presentación y servicios ===== */
+.intro ul { list-style: none; background: var(--gris); border-top: 1px solid var(--rojo); }
+.intro li { display: flex; justify-content: space-between; padding: .75rem 1rem; border-bottom: 1px solid var(--gris-medio); }
+.intro li:hover { background: var(--gris-medio); color: var(--blanco); }
+
+/* ===== Formulario ===== */
+form { background: var(--gris); padding: 2rem; border: 1px solid var(--gris-medio); border-top: 2px solid var(--rojo); border-radius: 4px; }
+form h2 { margin-top: 0; }
+.ayuda { font-size: .9rem; }
+fieldset { border: 0; border-top: 1px solid var(--rojo); margin-top: 1.5rem; }
+legend { padding-right: .75rem; color: var(--blanco); font-weight: 600; }
+
+/* ===== Campos ===== */
+label { display: block; margin: 1rem 0 .3rem; font-size: .95rem; }
+input, select, textarea { width: 100%; padding: .7rem; font: inherit; color: var(--blanco); background: var(--negro); border: 1px solid var(--gris-medio); border-radius: 3px; }
+input:hover, select:hover, textarea:hover { border-color: var(--gris-claro); }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--rojo); border-color: var(--rojo); }
+::placeholder { color: #8b8e95; }
+textarea { resize: vertical; }
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* ===== Botón ===== */
+button { width: 100%; margin-top: 1.5rem; padding: .9rem; font: inherit; font-weight: 600; color: var(--blanco); background: #b8242f; border: 1px solid var(--rojo); border-radius: 3px; cursor: pointer; }
+button:hover { background: #95202a; }
+button:focus-visible, header a:focus-visible { outline: 2px solid var(--blanco); outline-offset: 2px; }
+
+/* ===== Pie de página ===== */
+footer { text-align: center; padding: 1.5rem; font-size: .9rem; background: var(--gris); border-top: 1px solid var(--rojo); }
+
+/* ===== Móvil ===== */
+@media (max-width: 720px) {
+  main { grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem; }
+  form { padding: 1.25rem; }
+  .fila { grid-template-columns: 1fr; gap: 0; }
+}
