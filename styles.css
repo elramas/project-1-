@@ -63,3 +63,19 @@ footer { text-align: center; padding: 1.5rem; font-size: .9rem; background: var(
   form { padding: 1.25rem; }
   .fila { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* ===== Secciones de inicio ===== */
+.bloque { max-width: 1000px; margin: 3rem auto 0; padding: 0 1.5rem; }
+.bloque h2 { margin: 0 0 .5rem; padding-bottom: .4rem; border-bottom: 1px solid var(--rojo); }
+[id] { scroll-margin-top: 1rem; }
+
+/* ===== Barra lateral ===== */
+#abrir, #cerrar { width: auto; margin: 0; padding: .45rem 1rem; background: transparent; }
+#abrir:hover, #cerrar:hover { background: var(--gris-medio); }
+#panel { position: fixed; top: 0; bottom: 0; left: 0; width: min(270px, 85%); padding: 1rem; overflow-y: auto; background: var(--gris); border-right: 1px solid var(--rojo); transform: translateX(-100%); transition: transform .25s; z-index: 2; }
+#panel.abierto { transform: none; }
+#panel nav { margin-top: 1.5rem; }
+#panel nav a { display: block; padding: .8rem .5rem; color: var(--blanco); text-decoration: none; border-bottom: 1px solid var(--gris-medio); }
+#panel nav a:hover, #panel nav a:focus-visible { background: var(--gris-medio); border-bottom-color: var(--rojo); }
+#fondo { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 1; display: none; }
+#fondo.visible { display: block; }
