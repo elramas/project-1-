@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
+<script src="jornada.js" defer></script>
 </head>
 <body>
 <main id="login">
@@ -56,7 +57,22 @@
         <dl class="tarjeta"><dt>Nombre</dt><dd class="nombre"></dd><dt>Puesto</dt><dd>Técnica de operaciones</dd><dt>Departamento</dt><dd>Operaciones</dd><dt>Responsable</dt><dd>Marc Soler</dd></dl>
         <button type="button" id="salir" class="btn">Cerrar sesión</button>
       </section>
-      <section id="vista-otra" hidden>
+      <section id="vista-jornada" hidden>
+<h1 tabindex="-1">Mi jornada</h1><p>Consulta, revisa y gestiona tus horas de trabajo.</p>
+<div class="barra"><button type="button" id="ant" aria-label="Mes anterior">←</button><h2 id="mes" aria-live="polite"></h2><button type="button" id="sig" aria-label="Mes siguiente">→</button>
+<label><input type="checkbox" id="jefe"> Ver como responsable (demo)</label></div>
+<div class="rejilla" id="resumen"></div>
+<progress id="progreso" max="1" value="0" aria-label="Progreso mensual"></progress>
+<div id="calendario" class="calendario"></div>
+<p class="leyenda"><span class="ok">Completa</span><span class="mal">Incompleta</span><span class="rev">En revisión</span><span class="des">Descanso</span><span class="fes">Festivo</span><span class="aus">Ausencia aprobada</span></p>
+<h2>Incidencias y solicitudes</h2>
+<select id="filtro" aria-label="Filtrar incidencias"><option value="">Todas</option><option>Pendiente</option><option>Resuelta</option><option>Rechazada</option></select>
+<div id="incidencias"></div>
+<h2>Historial</h2><button type="button" id="csv">Exportar CSV (abre en Excel)</button>
+<div class="scroll"><table><thead><tr><th>Fecha</th><th>Mañana</th><th>Tarde</th><th>Total</th><th>Estado</th></tr></thead><tbody id="historial"></tbody></table></div>
+<dialog id="dia" aria-labelledby="dia-titulo"></dialog>
+</section>
+<section id="vista-otra" hidden>
         <h1 tabindex="-1" id="titulo"></h1>
         <p class="tarjeta">Este módulo todavía no está desarrollado. Llegará en las siguientes fases.</p>
       </section>
