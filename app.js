@@ -13,8 +13,8 @@ $("menu").append(...secciones.map(nombre => {
 // Navegación sin recargar
 function navegar() {
   const actual = decodeURIComponent(location.hash.slice(1)) || "Inicio";
-  const vista = actual === "Inicio" ? "inicio" : actual === "Perfil" ? "perfil" : "otra";
-  ["inicio", "perfil", "otra"].forEach(v => ($("vista-" + v).hidden = v !== vista));
+  const vista = actual === "Inicio" ? "inicio" : actual === "Perfil" ? "perfil" : actual === "Mi jornada" ? "jornada" : "otra";
+  ["inicio", "perfil", "jornada", "otra"].forEach(v => ($("vista-" + v).hidden = v !== vista));
   $("titulo").textContent = actual;
   $("menu").querySelectorAll("a").forEach(a =>
     a.textContent === actual ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
