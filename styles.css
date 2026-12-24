@@ -50,3 +50,28 @@ dd{margin-bottom:.75rem}
 header{gap:.6rem;padding:.7rem}
 header .nombre{display:none}
 }
+/* Mi jornada */
+.barra{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:1rem}
+.barra h2{margin:0;min-width:11rem;text-align:center;text-transform:capitalize}
+input[type=checkbox]{width:auto}
+progress{width:100%;height:10px;margin:1rem 0;accent-color:var(--acento)}
+.calendario{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem}
+.calendario b{text-align:center;color:var(--suave)}
+.calendario button{min-height:92px;text-align:left;padding:.4rem;font-size:.75rem;background:var(--tarjeta);border-top:4px solid var(--borde)}
+.calendario button:hover{border-color:var(--claro)}
+.calendario small{display:block;color:var(--suave)}
+.ok{--c:#3fae72}.mal{--c:#B83246}.rev{--c:#d9a92e}.des{--c:#666a73}.fes{--c:#3d82d6}.aus{--c:#8c62c9}
+.calendario button[class]{border-top-color:var(--c,var(--borde))}
+.leyenda{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.75rem;font-size:.8rem}
+.leyenda span::before{content:"● ";color:var(--c)}
+select,textarea,dialog input{width:100%;font:inherit;color:inherit;background:var(--alt);border:1px solid var(--borde);border-radius:8px;padding:.55rem}
+#filtro{max-width:220px}
+#incidencias .tarjeta{margin-top:.6rem}
+.scroll{overflow-x:auto;margin-top:.75rem}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{padding:.55rem;text-align:left;border-bottom:1px solid var(--borde)}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);padding:1.25rem;overflow-y:auto;background:var(--tarjeta);color:var(--texto);border:0;border-left:1px solid var(--borde)}
+dialog::backdrop{background:#000a}
+dialog form{display:grid;gap:.6rem;margin-top:.75rem}
+summary{cursor:pointer;margin-top:1rem;font-weight:600}
+@media(max-width:600px){.calendario{gap:2px}.calendario button{min-height:56px;padding:.2rem;font-size:.65rem}.calendario small{display:none}}
