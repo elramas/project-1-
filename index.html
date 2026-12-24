@@ -3,18 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reserva tu cita</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>Inicio | Nombre de la empresa</title>
+  <link rel="stylesheet" href="sytles.css">
 </head>
 <body>
   <header>
+    <button type="button" id="abrir" aria-controls="panel" aria-expanded="false">☰ Menú</button>
     <strong>Nombre de la empresa</strong>
     <a href="#reserva">Reservar cita</a>
   </header>
 
+  <aside id="panel" aria-label="Panel de opciones" inert>
+    <button type="button" id="cerrar">Cerrar ✕</button>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#empresa">Quiénes somos</a>
+      <a href="#utilidad">Para qué sirve</a>
+      <a href="#servicios">Servicios y horario</a>
+      <a href="#reserva">Reservar cita</a>
+    </nav>
+  </aside>
+  <div id="fondo"></div>
+
+  <section id="inicio" class="bloque">
+    <h1>Soluciones que le ahorran tiempo</h1>
+    <p>Ayudamos a negocios a atender mejor a sus clientes y a organizar su día a día.</p>
+  </section>
+
+  <section id="empresa" class="bloque">
+    <h2>Quiénes somos</h2>
+    <p>Somos una empresa dedicada a la asesoría de pequeños negocios. Trabajamos de forma cercana, clara y puntual.</p>
+  </section>
+
+  <section id="utilidad" class="bloque">
+    <h2>Para qué sirve</h2>
+    <p>Desde esta web puede conocer nuestros servicios y solicitar una cita en pocos minutos, sin llamadas ni esperas.</p>
+  </section>
+
   <main>
-    <section class="intro">
-      <h1>Reserve su cita en línea</h1>
+    <section class="intro" id="servicios">
+      <h2>Reserve su cita en línea</h2>
       <p>Elija el servicio, el día y la hora que mejor le convengan.</p>
       <h2>Servicios</h2>
       <ul>
@@ -81,5 +109,6 @@
   </main>
 
   <footer>Nombre de la empresa. contacto@suempresa.com</footer>
+  <script src="menu.js"></script>
 </body>
 </html>
