@@ -14,8 +14,8 @@ function info(k) {
   const d = fecha(k), pasado = k < clave(new Date());
   const festivo = festivos.includes(k.slice(5)), finde = d.getDay() % 6 === 0;
   const laborable = !festivo && !finde;
-  const original = fichajes[k] ? [...fichajes[k]] : laborable && pasado ? ["08:30", "13:00", "14:00", "17:30"] : ["", "", "", ""];
-  if (!fichajes[k] && laborable && pasado && d.getDate() === 3) original[2] = original[3] = "";
+  const original = fichajes[k] ? [...fichajes[k]] : laborable && pasado && !window.MRVE?.real ? ["08:30", "13:00", "14:00", "17:30"] : ["", "", "", ""];
+  if (!window.MRVE?.real && !fichajes[k] && laborable && pasado && d.getDate() === 3) original[2] = original[3] = "";
   const propias = solicitudes.filter(s => s.dia === k);
   const t = propias.filter(s => s.prop && s.estado === "Aprobada").at(-1)?.prop ?? original;
   const total = [0, 2].reduce((n, i) => n + (t[i] && t[i + 1] ? min(t[i + 1]) - min(t[i]) : 0), 0);
@@ -78,6 +78,12 @@ function abrir(k) {
   <button class="btn">Comunicar ausencia (demo)</button></form></details>`;
   el("cerrar-dia").onclick = () => dlg.close();
   const guardar = datos => {
+    if (window.MRVE.real) {
+      dlg.close();
+      if (datos.prop) window.MRVE.enviar({ dia: k, ...datos });
+      else alert("Las ausencias aún no se guardan en el servidor (fase 2).");
+      return;
+    }
     solicitudes.push({ dia: k, estado: "Pendiente", autor: el("usuario").value, creada: new Date().toLocaleString("es-ES"), ...datos });
     dlg.close();
     pintar();
