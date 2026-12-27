@@ -1,4 +1,4 @@
-/* Base */ 
+/* Base */
 :root{--fondo:#101114;--tarjeta:#191B20;--alt:#202229;--texto:#F5F5F5;--suave:#A5A7AE;--acento:#B83246;--claro:#E5808F;--borde:#2D3038;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -75,3 +75,12 @@ dialog::backdrop{background:#000a}
 dialog form{display:grid;gap:.6rem;margin-top:.75rem}
 summary{cursor:pointer;margin-top:1rem;font-weight:600}
 @media(max-width:600px){.calendario{gap:2px}.calendario button{min-height:56px;padding:.2rem;font-size:.65rem}.calendario small{display:none}}
+/* Calendario */
+.filtros select{width:auto;max-width:100%}
+#c-rejilla{display:grid;gap:.3rem;margin-top:.75rem}
+.mes,.semana{grid-template-columns:repeat(7,minmax(0,1fr))}
+.celda{min-height:90px;background:var(--tarjeta);border:1px solid var(--borde);border-radius:8px;padding:.3rem;overflow:hidden}
+.fuera{opacity:.45}
+.chip{display:block;width:100%;margin-top:.25rem;padding:.15rem .3rem;font-size:.72rem;text-align:left;border:0;border-left:3px solid var(--acento)}
+.t1{border-color:#3d82d6}.t2{border-color:#3fae72}.t3{border-color:#d9a92e}.t4{border-color:#64b5f6}.t5{border-color:#8c62c9}
+@media(max-width:600px){.semana{grid-template-columns:1fr}.mes .chip{font-size:.6rem;padding:.1rem;overflow:hidden;white-space:nowrap}}
