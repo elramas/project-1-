@@ -1,7 +1,6 @@
 const $ = id => document.getElementById(id);
 const secciones = ["Inicio", "Calendario", "Fichajes", "Mi jornada", "Vacaciones", "Reuniones", "Reserva de salas", "Equipo", "Documentos", "Comunicados", "Nóminas", "Comedor", "Notificaciones", "Configuración"];
 const app = $("app"), movil = matchMedia("(max-width: 760px)");
-let inicio = null, reloj;
 
 $("menu").append(...secciones.map(nombre => {
   const a = document.createElement("a");
@@ -13,8 +12,8 @@ $("menu").append(...secciones.map(nombre => {
 // Navegación sin recargar
 function navegar() {
   const actual = decodeURIComponent(location.hash.slice(1)) || "Inicio";
-  const vista = actual === "Inicio" ? "inicio" : actual === "Perfil" ? "perfil" : actual === "Mi jornada" ? "jornada" : "otra";
-  ["inicio", "perfil", "jornada", "otra"].forEach(v => ($("vista-" + v).hidden = v !== vista));
+  const vista = actual === "Inicio" ? "inicio" : actual === "Perfil" ? "perfil" : actual === "Mi jornada" ? "jornada" : actual === "Calendario" ? "calendario" : "otra";
+  ["inicio", "perfil", "jornada", "calendario", "otra"].forEach(v => ($("vista-" + v).hidden = v !== vista));
   $("titulo").textContent = actual;
   $("menu").querySelectorAll("a").forEach(a =>
     a.textContent === actual ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
@@ -48,23 +47,3 @@ $("entrar").addEventListener("submit", e => {
   navegar();
 });
 $("salir").addEventListener("click", () => location.replace(location.pathname));
-
-// Cronómetro de ejemplo (se pierde al recargar)
-function pintar() {
-  const s = Math.floor((Date.now() - inicio) / 1000);
-  $("tiempo").textContent = [s / 3600, (s / 60) % 60, s % 60].map(n => String(Math.floor(n)).padStart(2, "0")).join(":");
-}
-$("fichar").addEventListener("click", () => {
-  if (inicio) {
-    clearInterval(reloj);
-    inicio = null;
-    $("estado").textContent = "Jornada finalizada (demo, no registrada)";
-    $("fichar").textContent = "Iniciar jornada";
-  } else {
-    inicio = Date.now();
-    pintar();
-    reloj = setInterval(pintar, 1000);
-    $("estado").textContent = "Trabajando (demo, no registrado)";
-    $("fichar").textContent = "Finalizar jornada";
-  }
-});
