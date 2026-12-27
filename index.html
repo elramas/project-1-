@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
 <script src="jornada.js" defer></script>
+<script src="calendario.js" defer></script>
 </head>
 <body>
 <main id="login">
@@ -38,17 +39,12 @@
           <div><p id="estado" role="status">Sin fichar</p><p id="tiempo">00:00:00</p></div>
           <button type="button" id="fichar" class="btn">Iniciar jornada</button>
         </div>
-        <div class="rejilla">
-          <article class="tarjeta"><p>Horas esta semana</p><b>18 h 30 min</b></article>
-          <article class="tarjeta"><p>Próxima reunión</p><b>12:00 · Equipo</b></article>
-          <article class="tarjeta"><p>Próximo festivo</p><b>1 de enero</b></article>
-          <article class="tarjeta"><p>Vacaciones disponibles</p><b>9 días</b></article>
-        </div>
+        <div class="rejilla" id="resumen-inicio"></div>
         <h2>Accesos rápidos</h2>
         <p class="accesos"><a href="#Reserva de salas">Reservar sala</a><a href="#Vacaciones">Solicitar vacaciones</a><a href="#Nóminas">Consultar nómina</a><a href="#Calendario">Ver calendario</a></p>
         <div class="rejilla">
           <article class="tarjeta"><h2>Comunicados</h2><ul><li>Horario de Navidad</li><li>Nueva política interna</li></ul></article>
-          <article class="tarjeta"><h2>Agenda</h2><ul><li>12:00 Reunión de equipo</li><li>16:00 Revisión semanal</li></ul></article>
+          <article class="tarjeta"><h2>Próximos eventos</h2><ul id="agenda"></ul></article>
           <article class="tarjeta"><h2>Pendiente</h2><ul><li>1 solicitud de vacaciones</li><li>Manual interno.pdf</li></ul></article>
         </div>
       </section>
@@ -71,6 +67,14 @@
 <h2>Historial</h2><button type="button" id="csv">Exportar CSV (abre en Excel)</button>
 <div class="scroll"><table><thead><tr><th>Fecha</th><th>Mañana</th><th>Tarde</th><th>Total</th><th>Estado</th></tr></thead><tbody id="historial"></tbody></table></div>
 <dialog id="dia" aria-labelledby="dia-titulo"></dialog>
+</section>
+<section id="vista-calendario" hidden>
+<h1 tabindex="-1">Calendario</h1>
+<div class="barra"><button type="button" id="c-ant" aria-label="Anterior">←</button><h2 id="c-titulo" aria-live="polite"></h2><button type="button" id="c-sig" aria-label="Siguiente">→</button><button type="button" id="c-nuevo" class="btn">Nuevo evento</button></div>
+<div class="barra filtros"><select id="c-vista" aria-label="Vista"><option value="mes">Mes</option><option value="semana">Semana</option><option value="dia">Día</option></select>
+<select id="c-tipo" aria-label="Tipo"><option value="">Todos los tipos</option></select><select id="c-dep" aria-label="Departamento"><option value="">Todos los departamentos</option></select></div>
+<p id="c-estado" role="status"></p><div id="c-rejilla"></div>
+<dialog id="evento" aria-label="Evento"></dialog>
 </section>
 <section id="vista-otra" hidden>
         <h1 tabindex="-1" id="titulo"></h1>
