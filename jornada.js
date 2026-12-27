@@ -7,15 +7,15 @@ const fecha = k => new Date(k + "T12:00");
 const hm = m => (m < 0 ? "-" : "") + String(Math.floor(Math.abs(m) / 60)).padStart(2, "0") + ":" + String(Math.abs(m) % 60).padStart(2, "0");
 const min = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
 const festivos = ["01-01", "01-06", "12-08", "12-25"]; // ejemplo, no es el calendario laboral oficial
-const PREVISTO = 480, solicitudes = [];
+const PREVISTO = 480, solicitudes = [], fichajes = {};
 let mes = new Date(new Date().getFullYear(), new Date().getMonth(), 1, 12);
 
 function info(k) {
   const d = fecha(k), pasado = k < clave(new Date());
   const festivo = festivos.includes(k.slice(5)), finde = d.getDay() % 6 === 0;
   const laborable = !festivo && !finde;
-  const original = laborable && pasado ? ["08:30", "13:00", "14:00", "17:30"] : ["", "", "", ""];
-  if (laborable && pasado && d.getDate() === 3) original[2] = original[3] = "";
+  const original = fichajes[k] ? [...fichajes[k]] : laborable && pasado ? ["08:30", "13:00", "14:00", "17:30"] : ["", "", "", ""];
+  if (!fichajes[k] && laborable && pasado && d.getDate() === 3) original[2] = original[3] = "";
   const propias = solicitudes.filter(s => s.dia === k);
   const t = propias.filter(s => s.prop && s.estado === "Aprobada").at(-1)?.prop ?? original;
   const total = [0, 2].reduce((n, i) => n + (t[i] && t[i + 1] ? min(t[i + 1]) - min(t[i]) : 0), 0);
@@ -121,4 +121,5 @@ el("csv").onclick = () => {
   a.click();
 };
 pintar();
+window.MRVE = { info, solicitudes, fichajes, festivos, hm, min, esc, clave, fecha, pintarJornada: pintar };
 })();
